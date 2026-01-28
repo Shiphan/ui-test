@@ -1,0 +1,84 @@
+:root {
+    interpolate-size: allow-keywords;
+}
+
+body {
+    margin: 0;
+    padding: 1em;
+    background-color: darkgray;
+}
+
+.options-container-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.options-container {
+    display: flex;
+    background-color: black;
+    padding: 0.2em 0.4em;
+    border-radius: 0.6em;
+}
+
+.option-item {
+    font-family: "Google Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "GRAD" 0;
+    font-size: 2em;
+
+    color: white;
+    cursor: pointer;
+    padding: 0 0.4em;
+    display: flex;
+    z-index: 1;
+
+    transition: all 0.5s;
+}
+
+.option-selected {
+    color: black;
+}
+
+.option-text {
+    padding: 0 0.2em;
+}
+
+#option-selected-bg {
+    background-color: rgba(100%, 100%, 100%, 0.75);
+    border-radius: 0.6em;
+
+    transform: translateX(-50%);
+    position-anchor: --option-0;
+    position: fixed;
+    left: anchor(center);
+    top: anchor(top);
+    width: anchor-size(width);
+    height: anchor-size(height);
+
+    transition: all 0.5s;
+}
+
+.option-selected-arrow-left, .option-selected-arrow-right {
+    display: flex;
+    overflow: hidden;
+    transition: all 0.25s allow-discrete;
+
+    @starting-style {
+        width: 0;
+    }
+}
+
+.option-selected-arrow-left {
+    justify-content: right;
+}
+
+.option-selected-arrow-right {
+    justify-content: left;
+}
+
+.hide {
+    display: none;
+    width: 0;
+}
